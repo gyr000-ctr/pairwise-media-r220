@@ -192,10 +192,114 @@ pub fn baseline(data: &[u8], out: &mut [f64]) -> Result<Report, Code> {
     Ok(Report { rows, cols, values: n as u64 })
 }
 
-// ---- 待实现 ----
+// ---- 高性能列扫描 ----
+
+/// 解码一个 LEB128 变长无符号整数，最多消费 10 个字节。
+///
+/// 语义与只读参照 `baseline` 中逐字节暂存的解码循环严格对齐：
+/// - 字节流在终止字节之前结束 → [`Code::Truncated`]；
+/// - 第 10 个字节仍带续位（说明该整数超过 10 字节）→ [`Code::VarintTooLong`]；
+/// - 恰为 10 字节且第 10 字节终止则接受（i64::MIN 的 zigzag 编码
+///   为 u64::MAX，正好是 10 字节：9 个 0xff 加 1 个 0x01）。
+#[inline(always)]
+fn read_varint(buf: &[u8], pos: &mut usize) -> Result<u64, Code> {
+    let mut raw = 0u64;
+    let mut shift = 0u32;
+    for _ in 0..10 {
+        let b = match buf.get(*pos) {
+            Some(&b) => b,
+            None => return Err(Code::Truncated),
+        };
+        *pos += 1;
+        raw |= ((b & 0x7f) as u64).wrapping_shl(shift);
+        if b & 0x80 == 0 {
+            return Ok(raw);
+        }
+        shift += 7;
+    }
+    Err(Code::VarintTooLong)
+}
+
+/// zigzag 解码；表达式与参照 `decode` 完全一致，保证输出逐位相同。
+#[inline(always)]
+fn zigzag_decode(raw: u64) -> i64 {
+    ((raw >> 1) as i64) ^ -((raw & 1) as i64)
+}
 
 /// 逐列求和：out[c] 写入第 c 列的加权总和（列内整数和乘以尺度），返回块的行数、
 /// 列数与解的数值个数；错误码见 Code。
+///
+/// 实现要点：
+/// - 单次顺序扫描字节流，边解码边按版式归入对应列；不复制字节、不构造三元组表、
+///   不做 O(cols·n) 的二次重扫，因此相对 `baseline` 有数量级以上的提速；
+/// - 列累加器是栈上 `[i128; 512]`（至多 8 KiB），整数和用 i128 精确累加，
+///   整个调用零堆分配、零新增峰值，`out` 由调用方持有并可跨调用复用；
+/// - 每列最后执行与参照相同的 `sum as f64 * scale`，舍入路径一致。
 pub fn scan(data: &[u8], out: &mut [f64]) -> Result<Report, Code> {
-    todo!()
+    let (ver, rows, cols, scale) = header(data)?;
+    if out.len() < cols {
+        return Err(Code::TooLarge);
+    }
+    let values = rows * cols;
+
+    let body = &data[HDR..];
+    let mut pos = 0usize;
+
+    // cols <= MAX_COLS 已由 header 校验，故栈数组索引不会越界。
+    let mut sums = [0i128; MAX_COLS];
+
+    match ver {
+        1 => {
+            // 1 号版：列优先 + zigzag。流按列连续排列，每列恰好 rows 个值，
+            // 列内累加器留在寄存器中，列结束时落一次栈数组。
+            for c in 0..cols {
+                let mut acc = 0i128;
+                for _ in 0..rows {
+                    let raw = read_varint(body, &mut pos)?;
+                    acc += zigzag_decode(raw) as i128;
+                }
+                sums[c] = acc;
+            }
+        }
+        2 => {
+            // 2 号版：行优先 + zigzag。流序 k = r*cols + c，按行展开，
+            // 每个值直接累加到其所属列的栈累加器。
+            for _ in 0..rows {
+                for c in 0..cols {
+                    let raw = read_varint(body, &mut pos)?;
+                    sums[c] += zigzag_decode(raw) as i128;
+                }
+            }
+        }
+        _ => {
+            // 3 号版：列优先 + 无符号；契约要求取值不超过 i64::MAX。
+            for c in 0..cols {
+                let mut acc = 0i128;
+                for _ in 0..rows {
+                    let raw = read_varint(body, &mut pos)?;
+                    if raw > i64::MAX as u64 {
+                        return Err(Code::TooLarge);
+                    }
+                    acc += raw as i128;
+                }
+                sums[c] = acc;
+            }
+        }
+    }
+
+    // 按声明的 rows*cols 个值解完后，流中不得再有多余字节。
+    if pos < body.len() {
+        return Err(Code::CountMismatch);
+    }
+
+    // 与 baseline 完全相同的收尾舍入：先把精确 i128 和转 f64，再乘尺度。
+    for c in 0..cols {
+        out[c] = (sums[c] as f64) * scale;
+    }
+
+    Ok(Report {
+        rows,
+        cols,
+        values: values as u64,
+    })
 }
