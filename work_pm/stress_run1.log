@@ -1,0 +1,51 @@
+4KB  ver1 fixed    bytes=   32856 peak= 608 net= 288 nreal=    2048 OK
+4KB  ver1 ragged   bytes=   32856 peak= 560 net= 240 nreal=    2184 OK
+4KB  ver1 full     bytes=   32856 peak= 560 net= 240 nreal=    4096 OK
+4KB  ver1 empty    bytes=   32856 peak= 560 net= 240 nreal=    1021 OK
+4KB  ver1 overlong bytes=   32856 peak= 560 net= 240 nreal=    2744 OK
+4KB  ver2 fixed    bytes=   32920 peak= 560 net= 240 nreal=    2048 OK
+4KB  ver2 ragged   bytes=   32920 peak= 560 net= 240 nreal=    2227 OK
+4KB  ver2 full     bytes=   32920 peak= 560 net= 240 nreal=    4096 OK
+4KB  ver2 empty    bytes=   32920 peak= 560 net= 240 nreal=     957 OK
+4KB  ver2 overlong bytes=   32920 peak= 560 net= 240 nreal=    2522 OK
+4KB  ver3 fixed    bytes=   33048 peak= 560 net= 240 nreal=    2048 OK
+4KB  ver3 ragged   bytes=   33048 peak= 560 net= 240 nreal=    2081 OK
+4KB  ver3 full     bytes=   33048 peak= 560 net= 240 nreal=    4096 OK
+4KB  ver3 empty    bytes=   33048 peak= 560 net= 240 nreal=    1170 OK
+4KB  ver3 overlong bytes=   33048 peak= 560 net= 240 nreal=    2547 OK
+1MB  ver1 fixed    bytes= 1049624 peak= 560 net= 240 nreal=   65536 OK
+1MB  ver1 ragged   bytes= 1049624 peak= 560 net= 240 nreal=   65471 OK
+1MB  ver1 full     bytes= 1049624 peak= 560 net= 240 nreal=  131072 OK
+1MB  ver1 empty    bytes= 1049624 peak= 560 net= 240 nreal=   32584 OK
+1MB  ver1 overlong bytes= 1049624 peak= 560 net= 240 nreal=   82811 OK
+1MB  ver2 fixed    bytes= 1050648 peak= 560 net= 240 nreal=   65536 OK
+1MB  ver2 ragged   bytes= 1050648 peak= 560 net= 240 nreal=   66042 OK
+1MB  ver2 full     bytes= 1050648 peak= 560 net= 240 nreal=  131072 OK
+1MB  ver2 empty    bytes= 1050648 peak= 560 net= 240 nreal=   34151 OK
+1MB  ver2 overlong bytes= 1050648 peak= 560 net= 240 nreal=   83698 OK
+1MB  ver3 fixed    bytes= 1052696 peak= 560 net= 240 nreal=   65536 OK
+1MB  ver3 ragged   bytes= 1052696 peak= 560 net= 240 nreal=   65374 OK
+1MB  ver3 full     bytes= 1052696 peak= 560 net= 240 nreal=  131072 OK
+1MB  ver3 empty    bytes= 1052696 peak= 560 net= 240 nreal=   31530 OK
+1MB  ver3 overlong bytes= 1052696 peak= 560 net= 240 nreal=   82434 OK
+4MB  ver1 fixed    bytes= 4179992 peak= 560 net= 240 nreal=  260096 OK
+4MB  ver1 ragged   bytes= 4179992 peak= 560 net= 240 nreal=  261253 OK
+4MB  ver1 full     bytes= 4179992 peak= 560 net= 240 nreal=  522240 OK
+4MB  ver1 empty    bytes= 4179992 peak= 560 net= 240 nreal=  129175 OK
+4MB  ver1 overlong bytes= 4179992 peak= 560 net= 240 nreal=  337454 OK
+4MB  ver2 fixed    bytes= 4198424 peak= 560 net= 240 nreal=  262144 OK
+4MB  ver2 ragged   bytes= 4198424 peak= 560 net= 240 nreal=  265499 OK
+4MB  ver2 full     bytes= 4198424 peak= 560 net= 240 nreal=  524288 OK
+4MB  ver2 empty    bytes= 4198424 peak= 560 net= 240 nreal=  131036 OK
+4MB  ver2 overlong bytes= 4198424 peak= 560 net= 240 nreal=  338647 OK
+4MB  ver3 fixed    bytes= 4202520 peak= 560 net= 240 nreal=  262144 OK
+4MB  ver3 ragged   bytes= 4202520 peak= 560 net= 240 nreal=  262099 OK
+4MB  ver3 full     bytes= 4202520 peak= 560 net= 240 nreal=  524288 OK
+4MB  ver3 empty    bytes= 4202520 peak= 560 net= 240 nreal=  130959 OK
+4MB  ver3 overlong bytes= 4202520 peak= 560 net= 240 nreal=  337839 OK
+worst peak across matrix: 608
+large-input 40004 detection OK
+300-round resident growth: 176 bytes
+8-thread stress with interleaved errors OK
+per-byte: mid=0.361 ns huge=0.355 ns 涨幅=-1.86%
+ALL STRESS PASSED

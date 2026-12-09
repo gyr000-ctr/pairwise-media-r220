@@ -1,0 +1,7 @@
+public corpus x30 seeds OK
+random shapes x3 widths OK
+repack invariance OK
+malformed + reset OK
+boundary shapes OK
+8-thread concurrency OK
+ALL FUZZ PASSED

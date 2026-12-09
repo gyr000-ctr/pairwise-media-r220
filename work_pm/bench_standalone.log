@@ -1,0 +1,7 @@
+case=small bytes=414 ms=0.002 ns_per_byte=4.42 peak=608 net=288 nreal=40 mean=-0.0992024041
+case=bulk bytes=1050648 ms=0.463 ns_per_byte=0.44 peak=560 net=240 nreal=65392 mean=0.00317422061
+case=mid bytes=410648 ms=0.172 ns_per_byte=0.42 peak=560 net=240 nreal=24527 mean=-0.0130592648
+case=huge bytes=4195352 ms=1.687 ns_per_byte=0.40 peak=560 net=240 nreal=254817 mean=-0.00163934773
+ratio=145.8x base_ms=56.97 fast_ms=0.391 base_mean=0.00317422061 mean=0.00317422061
+scale drop=-3.658% rate_small=2682904158 B/s rate_big=2781052964 B/s
+done

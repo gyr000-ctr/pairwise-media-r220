@@ -1,0 +1,8 @@
+case=small bytes=414 ms=0.001 ns_per_byte=2.20 peak=608 net=288 nreal=40 mean=-0.0992024041
+case=bulk bytes=1050648 ms=0.403 ns_per_byte=0.38 peak=560 net=240 nreal=65392 mean=0.00317422061
+case=mid bytes=410648 ms=0.156 ns_per_byte=0.38 peak=560 net=240 nreal=24527 mean=-0.0130592648
+case=huge bytes=4195352 ms=1.510 ns_per_byte=0.36 peak=560 net=240 nreal=254817 mean=-0.00163934773
+ratio=136.3x base_ms=56.62 fast_ms=0.415 base_mean=0.00317422061 mean=0.00317422061
+scale drop=-11.714% rate_small=2504088574 B/s rate_big=2797425410 B/s
+done
+OK padmask
